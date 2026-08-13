@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Roofing Kansas"
+description = "A luxurious, high-converting marketing website for Roofing Kansas, a trusted local roofing company serving homeowners across Kansas with repairs, replacements, storm restoration, and inspections."
+version = "1.0.0"
+id = "artifacts/roofing-kansas"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25334
+
+[services.development]
+run = "pnpm --filter @workspace/roofing-kansas run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/roofing-kansas", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/roofing-kansas/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25334"
+BASE_PATH = "/"
