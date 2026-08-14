@@ -1,0 +1,9 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "C2mEzxMV2wduUtI-OOgDM"
+uri = "file://artifacts/roofing-kansas-video/public/audio/bg_music.mp3"
+type = "audio"
+title = "Roofing Kansas background music"
+description = "Generated music: Cinematic minimal instrumental background music scoring a premium regional roofing brand film. Warm felt piano, restrained brushed percussion, soft analog synth bed, subtle low strin…"

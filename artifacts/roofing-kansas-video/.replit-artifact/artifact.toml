@@ -1,0 +1,28 @@
+kind = "video"
+previewPath = "/roofing-kansas-video/"
+title = "Roofing Kansas Brand Film"
+description = "A short looping animated brand film that introduces Roofing Kansas as a calm, capable roofing partner for Kansas homeowners."
+version = "1.0.0"
+id = "artifacts/roofing-kansas-video"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/roofing-kansas-video/" ]
+localPort = 25134
+
+[services.development]
+run = "pnpm --filter @workspace/roofing-kansas-video run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/roofing-kansas-video", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/roofing-kansas-video/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25134"
+BASE_PATH = "/roofing-kansas-video/"
